@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="index.css" />
+  <title>Mentor - Team Manager</title>
+</head>
+<body>
+  <header id="tm-app-header">
+    <h1 id="tm-app-name">Mentor - Team Manager</h1>
+    <div id="tm-app-header__right-block">
+      <div class="user-info">
+        <img src="./images/john.jpg" alt="User avatar" class="user-info__avatar" />
+        <span class="user-info__name">John Wick</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="tm-app-base">
+    <div style="display:flex; gap:20px;">
+      <!-- Left: mentors -->
+      <section style="flex:1;">
+        <h2>Наставники</h2>
+        <div id="mentors-list"></div>
+        <h3>Добавить наставника</h3>
+        <form id="mentor-form">
+          <input type="text" id="mentor-id" placeholder="ID (уникальный)" required />
+          <input type="text" id="mentor-fullname" placeholder="ФИО" required />
+          <select id="mentor-spec"></select>
+          <button type="submit">Добавить наставника</button>
+        </form>
+      </section>
+
+      <!-- Right: teams -->
+      <section style="flex:2;">
+        <h2>Команды</h2>
+        <div id="teams-list"></div>
+
+        <h3>Добавить команду</h3>
+        <form id="team-form">
+          <input type="text" id="team-id" placeholder="ID (уникальный)" required />
+          <input type="text" id="team-name" placeholder="Наименование проекта" required />
+          <select id="team-spec"></select>
+          <input type="text" id="team-members" placeholder="Члены (через запятую)" />
+          <select id="team-mentor">
+            <option value="">Без наставника</option>
+          </select>
+          <button type="submit">Добавить команду</button>
+        </form>
+      </section>
+    </div>
+
+    <div id="notification" style="position: fixed; right: 20px; bottom: 20px;"></div>
+  </main>
+
+  <script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* fonts */
+@font-face {
+  font-family: 'Fira Sans';
+  src: local('Fira Sans'), url(./fonts/FiraSans-Regular.ttf);
+}
+
+/* CSS-переменные */
+
+:root {
+  --tm-app-font-family: 'Fira Sans';
+  --tm-app-header-font-size: clamp(16px, 3vw, 48px);
+  --tm-app-tasklist-font-size-large: clamp(12px, 1.6vw, 36px);
+  --tm-app-tasklist-font-size-medium: clamp(10px, 1.25vw, 28px);
+}
+
+/* colors */
+:root {
+  --tm-app-cp-blue-10-op-45: #CBDFF473;
+  --tm-app-cp-blue-10-op-75: #CBDFF4BF;
+  --tm-app-cp-blue-10: #CBDFF4;
+  --tm-app-cp-blue-20: #93C4F5;
+  --tm-app-cp-blue-30: #7CBAF9;
+  --tm-app-cp-blue-50: #50A0F1;
+  --tm-app-cp-blue-70: #020275;
+  --tm-app-cp-blue-90: #01203F;
+
+  --tm-app-cp-seawave-30: #7FACAC;
+  --tm-app-cp-seawave-70: #053A47;
+
+  --tm-app-cp-white: #FFFFFF;
+
+  --tm-app-cp-black-op-12: #0000001F;
+
+  --tm-app-cp-grey-50: #3D3D3F;
+}
+
+/* light-theme */
+:root {
+  --tm-app-body-bg-start: var(--tm-app-cp-blue-30);
+  --tm-app-body-bg-end: var(--tm-app-cp-seawave-30);
+  --tm-app-header-text-color: var(--tm-app-cp-blue-70);
+  --tm-app-tasklist-header-text-color: var(--tm-app-cp-blue-70);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: var(--tm-app-font-family);
+  font-weight: 400;
+}
+
+ul {
+  list-style: none; /* Для unordered lists маркеры не выводятся (отображаются) */
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(var(--tm-app-body-bg-start), var(--tm-app-body-bg-end));
+  background-attachment: fixed;
+}
+
+/* header */
+#tm-app-header {
+  width: 100%;
+  box-sizing: border-box;
+  padding: max(3vh, 30px) max(2.5vw, 80px);
+  /* 4: top -> right -> bottom -> left */
+  /* 1: for all */
+  /* 2: top -> right -> bottom = first -> left = second */
+  /* 3: analogically */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: var(--tm-app-header-font-size);
+  color: var(--tm-app-tasklist-header-text-color);
+
+  /* .test{} */
+}
+
+#tm-app-header > #tm-app-name {
+  font-size: inherit;
+}
+
+/* user-info */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.user-info > .user-info__avatar {
+  --avatar-size: clamp(40px, 6vw, 80px);
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid var(--tm-app-cp-white);
+  /* border-radius: 50% 25% 10% 100%; */ /* Four corners */
+  border-radius: 50%;
+}
+
+/* base */
+#tm-app-base {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 max(2.5vw, 80px);
+}
+
+/* tasklists container */
+.tasklists-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  row-gap: 3vh;
+  column-gap: 2vw;
+}
+
+/* each tasklist card (direct child of .tasklists-container) */
+.tasklists-container > .tasklist {
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  background-color: var(--tm-app-cp-blue-10-op-75);
+  /* Смещение тени отн. пол-я элемента x2; радиус размытия; цвет тени*/
+  box-shadow: 2px 2px 4px var(--tm-app-cp-black-op-12);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* style for last tasklist (например, "Добавить список...") */
+.tasklists-container > .tasklist:last-child {
+  background-color: var(--tm-app-cp-blue-10-op-45);
+}
+
+/* tasklist name (заголовок) */
+.tasklists-container > .tasklist > .tasklist__name {
+  font-weight: 600;
+  font-size: var(--tm-app-tasklist-font-size-large);
+  color: var(--tm-app-tasklist-header-text-color);
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;      /* гарантируем блочное поведение */
+  max-width: 100%;     /* чтобы text-overflow работал корректно */
+}
+
+/* add-task button inside tasklist */
+.tasklists-container > .tasklist > .tasklist__add-task-btn {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: var(--tm-app-tasklist-font-size-medium);
+  color: var(--tm-app-cp-grey-50);
+  cursor: pointer;
+  text-align: start;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tasklists-container > .tasklist > .tasklist__add-task-btn:hover {
+  font-weight: 600;
+}
+
+/* небольшие стили для задач (если будут добавлены) */
+.tasklists-container .tasklist__tasks-container > .task {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.15);
+  color: var(--tm-app-cp-blue-70);
+  margin-bottom: 8px;
+}
